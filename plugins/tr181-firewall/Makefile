@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-firewall
-PKG_VERSION:=v8.8.9
+PKG_VERSION:=v8.8.15
 SHORT_DESCRIPTION:=TR181 firewall manager
 
-PKG_SOURCE:=tr181-firewall-v8.8.9.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.8.9
-PKG_HASH:=0f2e25c07e891e9747ad7afd30e9965030a83d334196d1ce29a9a5c8eeee9da8
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.8.9
+PKG_SOURCE:=tr181-firewall-v8.8.15.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.8.15
+PKG_HASH:=cb6f6e72431b465eb970c49e358cc77e4fb61406adeacd82b6f6487a8d0c317c
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.8.15
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -27,7 +27,7 @@ include $(INCLUDE_DIR)/package.mk
 
 define Package/$(PKG_NAME)
   CATEGORY:=prpl Foundation
-  SUBMENU:=TR-181 Managers
+  SUBMENU:=Plugins
   TITLE:=$(SHORT_DESCRIPTION)
   URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall
   DEPENDS += +libamxc
@@ -43,7 +43,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libnetmodel
   DEPENDS += +libmnl
   DEPENDS += +libnetfilter-queue
-  DEPENDS += +SAH_AMX_TR181_FIREWALL_PORTMAPPING_CONNTRACK_INACTIVITY_CHECK:libamx-conntrack
+  DEPENDS += +libipset
   DEPENDS += +mod-pcm-svc
   DEPENDS += +libipat
   DEPENDS += +SAH_AMX_TR181_FIREWALL_WITH_GMAP:gmap-client
