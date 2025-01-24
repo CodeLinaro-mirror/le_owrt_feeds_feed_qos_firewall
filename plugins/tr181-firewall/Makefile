@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-firewall
-PKG_VERSION:=v8.8.15
+PKG_VERSION:=v8.8.16
 SHORT_DESCRIPTION:=TR181 firewall manager
 
-PKG_SOURCE:=tr181-firewall-v8.8.15.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.8.15
-PKG_HASH:=cb6f6e72431b465eb970c49e358cc77e4fb61406adeacd82b6f6487a8d0c317c
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.8.15
+PKG_SOURCE:=tr181-firewall-v8.8.16.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.8.16
+PKG_HASH:=1cdf2f8af7827a7c26b692366f28bd0a1f099a19772b5b75483e977f43a8db9d
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.8.16
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
