@@ -1,0 +1,18 @@
+--- a/src/netmodel.c
++++ b/src/netmodel.c
+@@ -285,7 +285,7 @@ exit:
+ }
+ 
+ // assumes firewall_interface_t* is never NULL
+-bool to_linux_interface_dual_query(const char* netmodel_interface, int ipversion, firewall_interface_t* fwiface, firewall_interface_t* v6_fwiface) {
++bool to_linux_interface_dual_query(const char* netmodel_interface, ipversion_t ipversion, firewall_interface_t* fwiface, firewall_interface_t* v6_fwiface) {
+     if(netmodel_interface == NULL) {
+         init_firewall_interface(fwiface);
+         init_firewall_interface(v6_fwiface);
+@@ -430,4 +430,4 @@ void _netmodel_closeQuery(netmodel_query
+     *query = NULL;
+ exit:
+     return;
+-}
+\ No newline at end of file
++}
