@@ -1,65 +1,46 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=tr181-pcp
-PKG_VERSION:=v0.10.10
-SHORT_DESCRIPTION:=Port control protocol
+PKG_NAME:=libfwrules
+PKG_VERSION:=dev_HAPM-84
+SHORT_DESCRIPTION:=A library to store ordered firewall rules
 
-PKG_SOURCE:=tr181-pcp-v0.10.10.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcp/-/archive/v0.10.10
-PKG_HASH:=873979951bb068a52214be6a5885d6c30914f1ad225e1147de83dbbeb397c047
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-pcp-v0.10.10
+PKG_SOURCE:=libfwrules-dev_HAPM-84.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libfwrules/-/archive/dev_HAPM-84
+PKG_HASH:=1350b8be368703791a3400df72791377352ed9f09ad214b8523cc1d5cd3df113
+PKG_BUILD_DIR:=$(BUILD_DIR)/libfwrules-dev_HAPM-84
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
 
-COMPONENT:=tr181-pcp
 
 PKG_RELEASE:=1
-
-define SAHInit/Install
-	install -d ${PKG_INSTALL_DIR}/etc/rc.d/
-	ln -sfr ${PKG_INSTALL_DIR}/etc/init.d/$(COMPONENT) ${PKG_INSTALL_DIR}/etc/rc.d/S$(CONFIG_SAH_AMX_TR181_PCP_ORDER)$(COMPONENT)
-	ln -sfr ${PKG_INSTALL_DIR}/etc/init.d/$(COMPONENT) ${PKG_INSTALL_DIR}/etc/rc.d/K$(CONFIG_SAH_AMX_TR181_PCP_ORDER)$(COMPONENT)
-endef
 
 include $(INCLUDE_DIR)/package.mk
 
 define Package/$(PKG_NAME)
   CATEGORY:=prpl Foundation
-  SUBMENU:=TR-181 Managers
+  SUBMENU:=Libraries
   TITLE:=$(SHORT_DESCRIPTION)
-  URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcp
-  DEPENDS += +libamxb
+  URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libfwrules
   DEPENDS += +libamxc
-  DEPENDS += +libamxp
-  DEPENDS += +libamxd
-  DEPENDS += +libamxo
-  DEPENDS += +libamxm
   DEPENDS += +libsahtrace
-  DEPENDS += +libipat
-  DEPENDS += +amxrt
-  DEPENDS += +libpcp
-  DEPENDS += +libnetmodel
-  DEPENDS += +libcares
   MENU:=1
 endef
 
 define Package/$(PKG_NAME)/description
-	Port control protocol
+	A library to store ordered firewall rules
 endef
 
 define Build/Compile
-	$(call Build/Compile/Default, STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PKG_CONFIG_PATH=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include CONFIG_SAH_AMX_TR181_PCP_ORDER=$(CONFIG_SAH_AMX_TR181_PCP_ORDER) CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH=$(CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP))
+	$(call Build/Compile/Default, STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PKG_CONFIG_PATH=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include)
 endef
 
 define Build/Install
-	$(call Build/Install/Default, install INSTALL=install D=$(PKG_INSTALL_DIR) DEST=$(PKG_INSTALL_DIR) STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PV=$(PKG_VERSION) PKG_CONFIG_LIBDIR=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include CONFIG_SAH_AMX_TR181_PCP_ORDER=$(CONFIG_SAH_AMX_TR181_PCP_ORDER) CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH=$(CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP))
-
-	$(call SAHInit/Install)
+	$(call Build/Install/Default, install INSTALL=install D=$(PKG_INSTALL_DIR) DEST=$(PKG_INSTALL_DIR) STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PV=$(PKG_VERSION) PKG_CONFIG_LIBDIR=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include)
 endef
 
 define Build/InstallDev
-	$(call Build/Install/Default, install INSTALL=install D=$(STAGING_DIR) DEST=$(STAGING_DIR) STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PV=$(PKG_VERSION) PKG_CONFIG_LIBDIR=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include CONFIG_SAH_AMX_TR181_PCP_ORDER=$(CONFIG_SAH_AMX_TR181_PCP_ORDER) CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH=$(CONFIG_SAH_AMX_TR181_PCP_CARES_RPATH) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_USER) CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP=$(CONFIG_SAH_AMX_TR181_PCP_RUN_AS_GROUP))
+	$(call Build/Install/Default, install INSTALL=install D=$(STAGING_DIR) DEST=$(STAGING_DIR) STAGINGDIR=$(STAGING_DIR) CONFIGDIR=$(STAGING_DIR) PV=$(PKG_VERSION) PKG_CONFIG_LIBDIR=$(STAGING_DIR)/usr/lib/pkgconfig LIBDIR=/usr/lib INSTALL_LIB_DIR=/lib INSTALL_BIN_DIR=/bin RAW_VERSION=$(PKG_VERSION) HARDCO_HAL_DIR=$(STAGING_DIR)/usr/include)
 endef
 
 define Package/$(PKG_NAME)/install
@@ -70,10 +51,6 @@ define Package/$(PKG_NAME)/install
 	find $(1) -name *.a -exec rm {} +;
 	find $(1) -name *.h -exec rm {} +;
 	find $(1) -name *.pc -exec rm {} +;
-endef
-
-define Package/$(PKG_NAME)/config
-	source "$(SOURCE)/Config.in"
 endef
 
 $(eval $(call BuildPackage,$(PKG_NAME)))
